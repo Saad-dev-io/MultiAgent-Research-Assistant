@@ -1,0 +1,182 @@
+/**
+ * ClarificationModal.css — Human-in-the-loop interrupt modal
+ * Glassmorphic overlay with centered card, scale-in animation, and focus trap styling.
+ */
+
+/* ── Overlay ── */
+.clarification-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: fadeIn 0.2s ease;
+}
+
+/* ── Modal card ── */
+.clarification-modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(108, 92, 231, 0.1);
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top accent bar */
+.clarification-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-gradient);
+}
+
+/* ── Icon ── */
+.clarification-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(108, 92, 231, 0.12);
+  border: 2px solid rgba(108, 92, 231, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--accent-primary);
+}
+
+.clarification-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ── Title ── */
+.clarification-title {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+/* ── Question text ── */
+.clarification-question {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+/* ── Input ── */
+.clarification-input-wrapper {
+  margin-bottom: 20px;
+}
+
+.clarification-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: var(--transition);
+  font-family: var(--font-family);
+}
+
+.clarification-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+}
+
+.clarification-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Submit button ── */
+.clarification-submit {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: var(--accent-gradient);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clarification-submit:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+  transform: translateY(-1px);
+}
+
+.clarification-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.clarification-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clarification-submit svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Hint text ── */
+.clarification-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.clarification-hint kbd {
+  display: inline-flex;
+  padding: 1px 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--font-family);
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════
+ * RESPONSIVE
+ * ═══════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .clarification-modal {
+    padding: 24px 20px;
+  }
+
+  .clarification-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .clarification-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}

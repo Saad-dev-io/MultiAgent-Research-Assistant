@@ -1,0 +1,288 @@
+/**
+ * MessageBubble.css — Chat message styles
+ * Distinct styling for user (right-aligned, gradient) and assistant (left-aligned, surface) messages.
+ * Includes markdown content styling, avatars, timestamps, and copy button.
+ */
+
+/* ── Message container ── */
+.message {
+  display: flex;
+  gap: 12px;
+  max-width: 100%;
+  animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+/* ── Avatar ── */
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.message.user .message-avatar {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.message.assistant .message-avatar {
+  background: var(--accent-gradient);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(108, 92, 231, 0.2);
+}
+
+.message-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Bubble ── */
+.message-bubble {
+  position: relative;
+  max-width: 70%;
+  min-width: 60px;
+}
+
+.message-content {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* User bubble: accent gradient, right-aligned */
+.message.user .message-content {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.25);
+}
+
+/* Assistant bubble: dark surface, left-aligned */
+.message.assistant .message-content {
+  position: relative;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 20px 20px 20px 4px;
+  border: 1px solid var(--border);
+  padding-left: 20px;
+  overflow: hidden;
+}
+
+.message.assistant .message-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-gradient);
+}
+
+/* ── Timestamp ── */
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.message.user .message-meta {
+  justify-content: flex-end;
+}
+
+.message-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── Copy button (assistant messages) ── */
+.message-copy-btn {
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: var(--transition-fast);
+}
+
+.message-bubble:hover .message-copy-btn {
+  opacity: 1;
+}
+
+.message-copy-btn:hover {
+  color: var(--accent-primary);
+  background: var(--bg-elevated);
+}
+
+.message-copy-btn.copied {
+  opacity: 1;
+  color: var(--success);
+}
+
+.message-copy-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ═══════════════════════════════════════════════
+ * MARKDOWN CONTENT STYLES (assistant messages)
+ * Comprehensive styling for rendered markdown.
+ * ═══════════════════════════════════════════════ */
+
+.message.assistant .message-content h1,
+.message.assistant .message-content h2,
+.message.assistant .message-content h3,
+.message.assistant .message-content h4 {
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.message.assistant .message-content h1 {
+  font-size: 18px;
+}
+
+.message.assistant .message-content h2 {
+  font-size: 16px;
+}
+
+.message.assistant .message-content h3 {
+  font-size: 15px;
+}
+
+.message.assistant .message-content h1:first-child,
+.message.assistant .message-content h2:first-child,
+.message.assistant .message-content h3:first-child {
+  margin-top: 0;
+}
+
+.message.assistant .message-content p {
+  margin-bottom: 8px;
+}
+
+.message.assistant .message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.message.assistant .message-content ul,
+.message.assistant .message-content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.message.assistant .message-content li {
+  margin-bottom: 4px;
+}
+
+.message.assistant .message-content code {
+  background: var(--bg-elevated);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  color: var(--accent-secondary);
+}
+
+.message.assistant .message-content pre {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+
+.message.assistant .message-content pre code {
+  background: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.message.assistant .message-content blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding: 4px 12px;
+  margin: 8px 0;
+  color: var(--text-secondary);
+  background: rgba(108, 92, 231, 0.05);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.message.assistant .message-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.message.assistant .message-content th,
+.message.assistant .message-content td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.message.assistant .message-content th {
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+
+.message.assistant .message-content a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(108, 92, 231, 0.3);
+}
+
+.message.assistant .message-content a:hover {
+  text-decoration-color: var(--accent-primary);
+}
+
+.message.assistant .message-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+.message.assistant .message-content strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.message.assistant .message-content em {
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════
+ * RESPONSIVE
+ * ═══════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .message-bubble {
+    max-width: 85%;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-bubble {
+    max-width: 90%;
+  }
+
+  .message-content {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}

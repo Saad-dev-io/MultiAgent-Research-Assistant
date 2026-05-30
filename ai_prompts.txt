@@ -1,0 +1,48 @@
+AI Prompts Used in Multi-Agent Research Assistant
+This document lists the prompts I gave to the AI assistant to build this project, along with my reasoning for each.
+________________________________________
+Prompt 1
+build me a complete implementation plan for a multi agent research assistant using langgraph -> 4 agents: clarity agent (check if query is clear, extract company name, interrupt if vague), research agent (search via tavily mcp, give confidence score 0-10), validator agent (check research quality, loop back max 3 times if not good), synthesis agent (write final answer using chat history). backend fastapi + SSE streaming, frontend react vite, show agent pipeline in UI like clarity -> research -> validator -> synthesis
+Reasoning: I gave the full project scope in one prompt so the AI could plan the whole architecture first before writing any code. I included the agent routing logic and UI requirement together so nothing would be built in isolation.
+________________________________________
+Prompt 2
+use openrouter with llama 3.3 70b free model. tavily mcp with npx tavily-mcp not direct api. frontend dark mode premium UI, vanilla css no tailwind
+Reasoning: I wanted to lock in the exact technologies before any code was written. I specifically asked for Tavily MCP (not the direct API) because the assignment required it to demonstrate MCP protocol knowledge. (This model has limit issue so after some time I change it to Gemini 2.5 flash) 
+________________________________________
+Prompt 3
+Review the complete project according to our initial implementation plan
+Reasoning: Once the build was done I wanted a full check of every file before running anything live, to catch missing pieces early.
+________________________________________
+Prompt 4
+verify each one is working according to the plan
+Reasoning: I wanted actual live testing, not just confirming the code exists. I needed to see the agents running, Tavily returning results, and SSE streaming working end to end.
+________________________________________
+Prompt 5
+open router key: sk-or-v1-... tavily: tvly-dev-...
+Reasoning: Added my real API keys so the system could run against actual LLM and search APIs instead of failing silently.
+________________________________________
+Prompt 6
+after completion of prompt validator is still running as i see in UI
+Reasoning: I noticed the Validator node looked active even after the pipeline finished. I reported it because it was confusing to see it turned out the UI wasn't handling the "skipped" state when the confidence score was high enough to bypass validation.
+________________________________________
+Prompt 7
+there is a small problem in the UI that when i go on new chat i cant see the blank space to type my own prompt
+Reasoning: When opening a new chat the input box was being pushed off the bottom of the screen. I flagged it so it could be fixed before submission.
+________________________________________
+Prompt 8
+when it will skip the validator
+Reasoning: I wanted to confirm the routing matched what the assignment asked for — that validation is only skipped when the research agent is confident enough (score >= 6), not always bypassed.
+________________________________________
+Prompt 9
+Check the whole complete project according to our initial plan verify is everything working fine and whats left to make it ready to submit
+Reasoning: to make sure all 4 agents, all API endpoints, the full UI, and both documentation files were complete and nothing from the original plan was missing.
+________________________________________
+Prompt 10
+Check the UI make complete plan that how it can be improved and turn more user friendly and implement it after my verification
+Reasoning:  The UI was good but not looking best so making it more user friendly
+________________________________________
+Prompt 11
+There is a small bug in the time shown below the prompt and response that when after some time i review that chat again it shows the current time
+Reasoning: There is bug in time shown that each time it resets to current time
+________________________________________
+
