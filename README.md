@@ -163,7 +163,6 @@ The frontend will be available at `http://localhost:5173` and will connect to th
 │   │       ├── Sidebar.jsx      # Conversation history
 │   │       └── ClarificationModal.jsx # Human-in-the-loop UI
 │   └── package.json
-├── ai_prompts.md                # AI prompts documentation
 └── README.md
 ```
 
