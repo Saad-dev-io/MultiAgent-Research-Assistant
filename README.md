@@ -181,7 +181,3 @@ The frontend will be available at `http://localhost:5173` and will connect to th
 | Styling | Vanilla CSS | Premium dark-mode design system |
 
 ---
-
-## License
-
-This project was created as a take-home assignment. All rights reserved.
